@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-md mx-auto bg-white min-h-screen flex flex-col items-center justify-center p-6 text-center">
+
+    <!-- ICON -->
+    <div class="w-24 h-24 rounded-full bg-green-100 flex items-center justify-center mb-6">
+        <svg xmlns="http://www.w3.org/2000/svg"
+             class="w-12 h-12 text-green-700"
+             fill="none"
+             viewBox="0 0 24 24"
+             stroke="currentColor"
+             stroke-width="2.5">
+            <path stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M5 13l4 4L19 7"/>
+        </svg>
+    </div>
+
+    <!-- TITLE -->
+    <h1 class="text-2xl font-black text-gray-800 mb-2">
+        {% if request.session.lang == 'ru' %}
+            Заказ принят!
+        {% else %}
+            Buyurtma qabul qilindi!
+        {% endif %}
+    </h1>
+
+    <!-- DESCRIPTION -->
+    <p class="text-gray-500 mb-6">
+        {% if request.session.lang == 'ru' %}
+            Ваш заказ успешно создан. Наши операторы свяжутся с вами в ближайшее время.
+        {% else %}
+            Buyurtmangiz muvaffaqiyatli yaratildi. Tez orada operatorlarimiz siz bilan bog‘lanadi.
+        {% endif %}
+    </p>
+
+    <!-- ORDER INFO -->
+    <div class="w-full bg-gray-50 rounded-2xl p-5 mb-6 text-left">
+
+        <p class="text-sm text-gray-500 mb-2">
+            <span class="font-bold text-gray-700">
+                {% if request.session.lang == 'ru' %}
+                    Номер заказа:
+                {% else %}
+                    Buyurtma raqami:
+                {% endif %}
+            </span>
+            #{{ order.id }}
+        </p>
+
+        <p class="text-sm text-gray-500 mb-2">
+            <span class="font-bold text-gray-700">
+                {% if request.session.lang == 'ru' %}
+                    Имя:
+                {% else %}
+                    Ism:
+                {% endif %}
+            </span>
+            {{ order.full_name }}
+        </p>
+
+        <p class="text-sm text-gray-500 mb-2">
+            <span class="font-bold text-gray-700">
+                {% if request.session.lang == 'ru' %}
+                    Телефон:
+                {% else %}
+                    Telefon:
+                {% endif %}
+            </span>
+            {{ order.phone }}
+        </p>
+
+        <p class="text-sm text-gray-500 mb-2">
+            <span class="font-bold text-gray-700">
+                {% if request.session.lang == 'ru' %}
+                    Адрес:
+                {% else %}
+                    Manzil:
+                {% endif %}
+            </span>
+            {{ order.address }}
+        </p>
+
+        <p class="text-sm text-gray-500">
+            <span class="font-bold text-gray-700">
+                {% if request.session.lang == 'ru' %}
+                    Общая сумма:
+                {% else %}
+                    Jami summa:
+                {% endif %}
+            </span>
+            {{ order.total_amount|floatformat:0 }}
+            {% if request.session.lang == 'ru' %}сум{% else %}so'm{% endif %}
+        </p>
+    </div>
+
+    <!-- ACTIONS -->
+    <a href="{% url 'main:home' %}"
+       class="w-full bg-green-700 hover:bg-green-800 text-white py-4 rounded-2xl font-black text-lg
+              active:scale-95 transition-all mb-3">
+        {% if request.session.lang == 'ru' %}
+            Продолжить покупки
+        {% else %}
+            Xaridni davom ettirish
+        {% endif %}
+    </a>
+
+    <a href="{% url 'main:cart' %}"
+       class="w-full bg-gray-100 text-gray-700 py-4 rounded-2xl font-bold text-lg
+              active:scale-95 transition-all">
+        {% if request.session.lang == 'ru' %}
+            Вернуться в корзину
+        {% else %}
+            Savatga qaytish
+        {% endif %}
+    </a>
+
+</div>
+{% endblock %}

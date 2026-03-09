@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-md mx-auto bg-white min-h-screen flex flex-col items-center justify-center p-6 text-center">
+
+    <!-- LOADER -->
+    <div class="w-20 h-20 rounded-full border-4 border-green-200 border-t-green-700 animate-spin mb-6"></div>
+
+    <!-- TITLE -->
+    <h1 class="text-2xl font-black text-gray-800 mb-3">
+        {% if request.session.lang == 'ru' %}
+            Ожидание оплаты…
+        {% else %}
+            To‘lov kutilmoqda…
+        {% endif %}
+    </h1>
+
+    <!-- DESCRIPTION -->
+    <p class="text-gray-500 mb-6">
+        {% if request.session.lang == 'ru' %}
+            Окно оплаты открыто через Telegram.
+            Пожалуйста, завершите оплату.
+        {% else %}
+            Telegram orqali to‘lov oynasi ochildi.
+            Iltimos, to‘lovni yakunlang.
+        {% endif %}
+    </p>
+
+    <!-- ORDER INFO -->
+    <div class="w-full bg-gray-50 rounded-2xl p-5 mb-6 text-left">
+
+        <p class="text-sm text-gray-500 mb-2">
+            <span class="font-bold text-gray-700">
+                {% if request.session.lang == 'ru' %}
+                    Номер заказа:
+                {% else %}
+                    Buyurtma raqami:
+                {% endif %}
+            </span>
+            #{{ order.id }}
+        </p>
+
+        <p class="text-sm text-gray-500 mb-2">
+            <span class="font-bold text-gray-700">
+                {% if request.session.lang == 'ru' %}
+                    Общая сумма:
+                {% else %}
+                    Jami summa:
+                {% endif %}
+            </span>
+            {{ order.total_amount|floatformat:0 }}
+            {% if request.session.lang == 'ru' %}сум{% else %}so'm{% endif %}
+        </p>
+
+        <p class="text-xs text-gray-400">
+            {% if request.session.lang == 'ru' %}
+                Оплата производится в приложении Telegram
+            {% else %}
+                To‘lov Telegram ilovasida amalga oshiriladi
+            {% endif %}
+        </p>
+    </div>
+
+    <!-- ACTIONS -->
+    <a href="{% url 'main:cart' %}"
+       class="w-full bg-gray-100 text-gray-700 py-4 rounded-2xl font-bold text-lg
+              active:scale-95 transition-all mb-3">
+        {% if request.session.lang == 'ru' %}
+            Вернуться в корзину
+        {% else %}
+            Savatga qaytish
+        {% endif %}
+    </a>
+
+    <a href="{% url 'main:category_list' %}"
+       class="w-full bg-green-700 hover:bg-green-800 text-white py-4 rounded-2xl font-black text-lg
+              active:scale-95 transition-all">
+        {% if request.session.lang == 'ru' %}
+            Продолжить покупки
+        {% else %}
+            Xaridni davom ettirish
+        {% endif %}
+    </a>
+
+</div>
+
+<!-- AUTO REFRESH -->
+<script>
+    // har 5 soniyada sahifani yangilaydi
+    setTimeout(() => {
+        location.reload();
+    }, 5000);
+</script>
+{% endblock %}

@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 py-6">
+
+    <!-- TITLE -->
+    <h1 class="text-2xl font-bold text-gray-900 mb-6">
+        {% if request.session.lang == 'ru' %}
+            Корзина
+        {% else %}
+            Savat
+        {% endif %}
+    </h1>
+
+    {% if cart.items.all %}
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- ITEMS -->
+        <div class="lg:col-span-2 space-y-3">
+            {% for item in cart.items.all %}
+            <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-3 sm:p-4">
+                <div class="flex gap-3 sm:gap-4">
+
+                    <!-- IMAGE -->
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-xl overflow-hidden bg-gray-50 border border-gray-100">
+                        <img src="{{ item.product.photo.url }}" class="w-full h-full object-cover">
+                    </div>
+
+                    <!-- INFO -->
+                    <div class="flex-1 flex flex-col justify-between">
+
+                        <!-- TOP -->
+                        <div>
+                            <div class="flex justify-between items-start gap-2">
+                                <h2 class="font-medium text-gray-900 text-sm sm:text-base line-clamp-2 leading-tight">
+                                    {{ item.product.name }}
+                                </h2>
+
+                                <!-- REMOVE -->
+                                <form method="post"
+                                      action="{% url 'main:cart_item_remove' item.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit"
+                                            aria-label="Remove item"
+                                            class="w-8 h-8 flex items-center justify-center rounded-full
+                                                   text-gray-400 hover:text-red-500 hover:bg-red-50
+                                                   transition active:scale-95">
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                             class="w-4 h-4"
+                                             fill="none"
+                                             viewBox="0 0 24 24"
+                                             stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                  stroke-width="2"
+                                                  d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                        </svg>
+                                    </button>
+                                </form>
+                            </div>
+
+                            <p class="text-[11px] text-gray-400 mt-1 uppercase font-semibold tracking-tight">
+                                {% if item.color %}{{ item.color.color.name }}{% endif %}
+                                {% if item.size %} | {{ item.size.size.value }}{% endif %}
+                            </p>
+                        </div>
+
+                        <!-- BOTTOM -->
+                        <div class="flex items-center justify-between mt-2">
+
+                            <span class="text-base font-bold text-gray-900">
+                                {{ item.total_price_display }} so'm
+                            </span>
+
+                            <!-- UPDATE -->
+                            <form method="post"
+                                  action="{% url 'main:cart_item_update' item.id %}"
+                                  class="flex items-center border border-gray-200 rounded-lg overflow-hidden h-8">
+                                {% csrf_token %}
+                                <input type="number"
+                                       name="quantity"
+                                       value="{{ item.quantity }}"
+                                       min="1"
+                                       class="w-10 text-center text-sm font-bold bg-transparent outline-none">
+                                <button type="submit"
+                                        class="bg-gray-50 px-3 h-full border-l border-gray-200
+                                               hover:bg-gray-100 active:bg-gray-200 transition text-xs font-black">
+                                    OK
+                                </button>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- SUMMARY -->
+        <div class="lg:col-span-1">
+            <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm sticky top-24">
+
+                <p class="text-gray-400 font-bold uppercase text-[10px] tracking-widest mb-1">
+                    {% if request.session.lang == 'ru' %}
+                        Итого:
+                    {% else %}
+                        Jami:
+                    {% endif %}
+                </p>
+
+                <h3 class="text-xl font-black text-gray-900 mb-6">
+                    {{ cart.total_price_display }} so'm
+                </h3>
+
+                <div class="space-y-3">
+                    <a href="{% url 'main:offline_checkout' %}"
+                       class="flex items-center justify-center w-full
+                              bg-yellow-500 text-white h-11 rounded-xl
+                              font-bold transition active:scale-95 shadow-sm">
+                        {% if request.session.lang == 'ru' %}
+                            Оплата при получении
+                        {% else %}
+                            Olinganda to‘lash
+                        {% endif %}
+                    </a>
+
+                    <a href="{% url 'main:telegram_checkout_start' %}"
+                       class="flex items-center justify-center w-full
+                              bg-primary text-white h-11 rounded-xl
+                              font-bold transition active:scale-95 shadow-sm">
+                        {% if request.session.lang == 'ru' %}
+                            Оплата картой
+                        {% else %}
+                            Karta orqali to‘lash
+                        {% endif %}
+                    </a>
+                </div>
+
+                <p class="text-[10px] text-gray-400 text-center mt-4 italic">
+                    {% if request.session.lang == 'ru' %}
+                        Заказ оформляется на основании оферты.
+                    {% else %}
+                        Buyurtma oferta asosida rasmiylashtiriladi.
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+
+    {% else %}
+    <!-- EMPTY CART -->
+    <div class="flex flex-col items-center justify-center py-20">
+        <div class="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center mb-4">
+            <svg class="w-10 h-10 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
+                      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+        </div>
+
+        <p class="text-gray-500 font-medium">
+            {% if request.session.lang == 'ru' %}
+                Ваша корзина пуста
+            {% else %}
+                Savatingiz bo‘sh
+            {% endif %}
+        </p>
+
+        <a href="{% url 'main:home' %}"
+           class="mt-4 text-primary font-bold hover:underline">
+            {% if request.session.lang == 'ru' %}
+                Начать покупки
+            {% else %}
+                Xaridni boshlash
+            {% endif %}
+        </a>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

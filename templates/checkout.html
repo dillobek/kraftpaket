@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-md mx-auto bg-white min-h-screen p-4 pb-24">
+
+    <!-- TITLE -->
+    <h1 class="text-2xl font-black mb-6">
+        {% if request.session.lang == 'ru' %}
+            Оформление заказа
+        {% else %}
+            Buyurtmani rasmiylashtirish
+        {% endif %}
+    </h1>
+
+    <form method="post"
+          action="{% url 'main:checkout_submit' %}"
+          id="checkoutForm">
+
+        {% csrf_token %}
+
+        <!-- TELEGRAM DATA -->
+        <input type="hidden" name="telegram_id" id="telegramId">
+        <input type="hidden" name="payment_method" id="paymentMethod">
+
+        <!-- NAME -->
+        <div class="mb-4">
+            <label class="font-bold text-sm">
+                {% if request.session.lang == 'ru' %}
+                    Имя и фамилия
+                {% else %}
+                    Ism familiya
+                {% endif %}
+            </label>
+            <input name="full_name" required
+                   class="w-full border rounded-xl px-4 py-3">
+        </div>
+
+        <!-- PHONE -->
+        <div class="mb-4">
+            <label class="font-bold text-sm">
+                {% if request.session.lang == 'ru' %}
+                    Телефон
+                {% else %}
+                    Telefon
+                {% endif %}
+            </label>
+            <input name="phone"
+                   type="tel"
+                   value="+998"
+                   required
+                   class="w-full border rounded-xl px-4 py-3"
+                   onfocus="if(this.value=='+998') this.setSelectionRange(this.value.length, this.value.length)">
+        </div>
+
+        <!-- ADDRESS -->
+        <div class="mb-6">
+            <label class="font-bold text-sm">
+                {% if request.session.lang == 'ru' %}
+                    Адрес
+                {% else %}
+                    Manzil
+                {% endif %}
+            </label>
+            <textarea name="address" rows="3" required
+                      class="w-full border rounded-xl px-4 py-3"></textarea>
+        </div>
+
+        <!-- TOTAL -->
+        <div class="mb-6 p-4 bg-gray-50 rounded-xl flex justify-between font-bold">
+            <span>
+                {% if request.session.lang == 'ru' %}
+                    Итого:
+                {% else %}
+                    Jami:
+                {% endif %}
+            </span>
+            <span>
+                {{ cart.total_price_display }}
+                {% if request.session.lang == 'ru' %}сум{% else %}so‘m{% endif %}
+            </span>
+        </div>
+
+        <!-- BUTTON -->
+        <button type="button"
+                onclick="submitCheckout('cash')"
+                class="w-full mb-3 bg-green-700 text-white py-4 rounded-2xl font-black active:scale-95 transition">
+            {% if request.session.lang == 'ru' %}
+                Оформить заказ
+            {% else %}
+                Buyurtma berish
+            {% endif %}
+        </button>
+    </form>
+</div>
+
+<script>
+    const tg = window.Telegram.WebApp;
+
+    if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+        document.getElementById("telegramId").value =
+            tg.initDataUnsafe.user.id;
+    } else {
+        alert("{% if request.session.lang == 'ru' %}Открыто не через Telegram WebApp{% else %}Telegram WebApp orqali ochilmagan{% endif %}");
+    }
+
+    function submitCheckout(method) {
+        document.getElementById("paymentMethod").value = method;
+        document.getElementById("checkoutForm").submit();
+    }
+</script>
+{% endblock %}

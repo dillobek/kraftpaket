@@ -1,0 +1,12 @@
+<h2>Salom, {{ customer.full_name }}</h2>
+
+{% for order in orders %}
+<div style="border:1px solid #ddd; padding:10px; margin-bottom:10px;">
+    <p><b>Buyurtma #{{ order.id }}</b></p>
+    <p>Status: {{ order.get_status_display }}</p>
+    <p>Summa: {{ order.total_amount }} so'm</p>
+    <p>Sana: {{ order.created_at }}</p>
+</div>
+{% empty %}
+<p>Sizda hali buyurtma yo‘q.</p>
+{% endfor %}

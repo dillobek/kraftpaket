@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="{% if request.session.lang == 'ru' %}ru{% else %}uz{% endif %}">
+<head>
+    <meta charset="UTF-8">
+    <title>
+        {% if request.session.lang == 'ru' %}
+            Магазин
+        {% else %}
+            Shop
+        {% endif %}
+    </title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#588157'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-100">
+
+<!-- ❌ DESKTOP BLOCK -->
+<div class="hidden md:flex h-screen items-center justify-center bg-black text-white text-center px-6">
+    <div>
+        <h1 class="text-2xl font-bold mb-4">
+            {% if request.session.lang == 'ru' %}
+                ❌ Desktop не поддерживается
+            {% else %}
+                ❌ Desktop qo‘llab-quvvatlanmaydi
+            {% endif %}
+        </h1>
+        <p class="text-gray-300">
+            {% if request.session.lang == 'ru' %}
+                Пожалуйста, откройте сайт с телефона.
+            {% else %}
+                Iltimos, saytga telefon orqali kiring.
+            {% endif %}
+        </p>
+    </div>
+</div>
+
+<!-- ✅ MOBILE APP -->
+<div class="md:hidden flex flex-col min-h-screen">
+
+    <!-- ===== CONTENT ===== -->
+    <main class="flex-1 p-4 pb-24">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- ===== BOTTOM NAVBAR ===== -->
+    {% with request.resolver_match.url_name as current_url %}
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t shadow-lg">
+        <div class="grid grid-cols-4 text-center text-[11px]">
+
+            <!-- HOME -->
+            <a href="{% url 'main:home' %}"
+               class="py-2 flex flex-col items-center gap-1 transition
+               {% if current_url == 'home' %}
+                   text-primary font-semibold
+               {% else %}
+                   text-gray-500
+               {% endif %}">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center
+                    {% if current_url == 'home' %}
+                        bg-primary text-white
+                    {% endif %}">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6"
+                         fill="none" viewBox="0 0 24 24"
+                         stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M3 9l9-7 9 7v11a2 2 0 01-2 2h-4a2 2 0 01-2-2V12H9v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                    </svg>
+                </div>
+                {% if request.session.lang == 'ru' %}Главная{% else %}Home{% endif %}
+            </a>
+
+            <!-- CATEGORY -->
+            <a href="{% url 'main:category_list' %}"
+               class="py-2 flex flex-col items-center gap-1 transition
+               {% if current_url in 'category_list category_products product_detail' %}
+                   text-primary font-semibold
+               {% else %}
+                   text-gray-500
+               {% endif %}">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center
+                    {% if current_url in 'category_list category_products product_detail' %}
+                        bg-primary text-white
+                    {% endif %}">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6"
+                         fill="none" viewBox="0 0 24 24"
+                         stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </div>
+                {% if request.session.lang == 'ru' %}Категории{% else %}Kategoriya{% endif %}
+            </a>
+
+            <!-- CART -->
+                        <a href="{% url 'main:cart' %}"
+               class="py-2 flex flex-col items-center gap-1 transition
+               {% if current_url == 'cart' %}
+                   text-primary font-semibold
+               {% else %}
+                   text-gray-500
+               {% endif %}">
+            
+                <div class="relative w-10 h-10 rounded-full flex items-center justify-center
+                    {% if current_url == 'cart' %}
+                        bg-primary text-white
+                    {% endif %}">
+            
+                    <!-- ICON -->
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         class="h-6 w-6"
+                         fill="none"
+                         viewBox="0 0 24 24"
+                         stroke="currentColor">
+                        <path stroke-linecap="round"
+                              stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.293 2.293A1 1 0 007 17h10a1 1 0 00.894-.553M7 13L5.4 5M16 21a1 1 0 100-2 1 1 0 000 2zm-8 0a1 1 0 100-2 1 1 0 000 2z"/>
+                    </svg>
+            
+                    <!-- BADGE HAR DOIM -->
+                    <span id="cart-badge"
+                          class="absolute -top-1 -right-1
+                                 bg-red-500 text-white
+                                 text-[10px] font-bold
+                                 min-w-[18px] h-[18px]
+                                 flex items-center justify-center
+                                 rounded-full shadow-md z-10">
+                        {{ global_cart_count|default:0 }}
+                    </span>
+
+            
+                </div>
+            
+                {% if request.session.lang == 'ru' %}
+                    Корзина
+                {% else %}
+                    Savat
+                {% endif %}
+            </a>
+
+
+
+            <!-- SETTINGS -->
+            <a href="{% url 'main:setting' %}"
+               class="py-2 flex flex-col items-center gap-1
+               {% if current_url == 'setting' %}
+                   text-primary font-semibold
+               {% else %}
+                   text-gray-500
+               {% endif %}">
+                <div class="w-10 h-10 rounded-full flex items-center justify-center
+                    {% if current_url == 'setting' %}
+                        bg-primary text-white
+                    {% endif %}">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><title>Settings-horizontal SVG Icon</title><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M3 5h4m14 0H11m-8 7h12m6 0h-2M3 19h2m16 0H9"/><circle cx="9" cy="5" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="7" cy="19" r="2"/></g></svg>
+                </div>
+                {% if request.session.lang == 'ru' %}Настройки{% else %}Sozlamalar{% endif %}
+            </a>
+
+        </div>
+    </nav>
+    {% endwith %}
+
+</div>
+
+
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    const user = tg.initDataUnsafe.user;
+
+    if (user) {
+        fetch("/set-session/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": "{{ csrf_token }}"
+            },
+            body: JSON.stringify({
+                telegram_id: user.id
+            })
+        });
+    }
+</script>
+
+
+
+
+</body>
+</html>

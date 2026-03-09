@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="max-w-xl mx-auto px-4 py-8">
+
+    <!-- TITLE -->
+    <h1 class="text-2xl sm:text-3xl font-black text-gray-800 mb-6">
+        {% if request.session.lang == 'ru' %}
+            Оплата при получении
+        {% else %}
+            Olinganda to‘lash
+        {% endif %}
+    </h1>
+
+    <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-gray-100">
+
+        <form method="post"
+              action="{% url 'main:offline_checkout_submit' %}"
+              class="space-y-5">
+            {% csrf_token %}
+
+            <!-- FULL NAME -->
+            <div>
+                <label class="block text-xs font-bold text-gray-500 mb-1 uppercase">
+                    {% if request.session.lang == 'ru' %}
+                        Имя и фамилия
+                    {% else %}
+                        Ism va familiya
+                    {% endif %}
+                </label>
+                <input type="text"
+                       name="full_name"
+                       required
+                       placeholder="{% if request.session.lang == 'ru' %}Например: Али Валиев{% else %}Masalan: Ali Valiyev{% endif %}"
+                       class="w-full px-4 py-3 rounded-xl border border-gray-200
+                              focus:ring-2 focus:ring-green-500 focus:border-green-500
+                              outline-none font-medium">
+            </div>
+
+            <!-- PHONE -->
+            <div>
+                <label class="block text-xs font-bold text-gray-500 mb-1 uppercase">
+                    {% if request.session.lang == 'ru' %}
+                        Номер телефона
+                    {% else %}
+                        Telefon raqam
+                    {% endif %}
+                </label>
+                <input type="tel"
+                       name="phone"
+                       required
+                       placeholder="+998 90 123 45 67"
+                       class="w-full px-4 py-3 rounded-xl border border-gray-200
+                              focus:ring-2 focus:ring-green-500 focus:border-green-500
+                              outline-none font-medium">
+            </div>
+
+            <!-- ADDRESS -->
+            <div>
+                <label class="block text-xs font-bold text-gray-500 mb-1 uppercase">
+                    {% if request.session.lang == 'ru' %}
+                        Адрес доставки
+                    {% else %}
+                        Yetkazib berish manzili
+                    {% endif %}
+                </label>
+                <textarea name="address"
+                          required
+                          rows="4"
+                          placeholder="{% if request.session.lang == 'ru' %}Регион, город, улица, дом{% else %}Viloyat, shahar, ko‘cha, uy raqami{% endif %}"
+                          class="w-full px-4 py-3 rounded-xl border border-gray-200
+                                 focus:ring-2 focus:ring-green-500 focus:border-green-500
+                                 outline-none font-medium resize-none"></textarea>
+            </div>
+
+            <!-- SUBMIT -->
+            <button type="submit"
+                    class="w-full bg-yellow-500 hover:bg-yellow-600
+                           text-white py-4 rounded-xl
+                           font-black
+                           active:scale-95 transition shadow-lg shadow-yellow-100">
+                {% if request.session.lang == 'ru' %}
+                    Оформить заказ
+                {% else %}
+                    Buyurtma berish
+                {% endif %}
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- INFO -->
+    <p class="text-xs text-gray-400 text-center mt-6 leading-relaxed">
+        {% if request.session.lang == 'ru' %}
+            Оплата производится при доставке заказа.
+        {% else %}
+            To‘lov buyurtma yetkazilganda amalga oshiriladi.
+        {% endif %}
+    </p>
+
+</div>
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto p-4 pb-24 relative">
+
+    <!-- BACK -->
+    <a href="{% url 'main:category_list' %}?lang={{ lang }}"
+       class="absolute top-4 left-4 z-20 px-4 h-10
+              rounded-full shadow-md
+              flex items-center gap-2
+              border border-gray-100
+              text-sm font-semibold text-primary
+              bg-white
+              active:scale-95 transition">
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+             class="w-5 h-5"
+             fill="none"
+             viewBox="0 0 24 24"
+             stroke="currentColor"
+             stroke-width="2">
+            <path stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M15 19l-7-7 7-7" />
+        </svg>
+
+        {% if lang == 'ru' %}
+            Назад
+        {% else %}
+            Orqaga
+        {% endif %}
+    </a>
+
+    <!-- CATEGORY TITLE -->
+    <h1 class="text-lg font-semibold mb-4 text-center mt-10">
+        {% if lang == 'ru' %}
+            {{ category.name_ru }}
+        {% else %}
+            {{ category.name }}
+        {% endif %}
+    </h1>
+
+    <!-- PRODUCTS GRID -->
+    <div class="grid grid-cols-2 gap-3">
+
+        {% for product in products %}
+        <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+
+            <!-- Image -->
+            <img src="{{ product.photo.url }}"
+                 class="w-full h-36 object-cover"
+                 alt="{% if lang == 'ru' %}{{ product.name_ru }}{% else %}{{ product.name }}{% endif %}">
+
+            <!-- Body -->
+            <div class="p-2">
+                <h3 class="text-sm font-semibold leading-tight truncate">
+                    {% if lang == 'ru' %}
+                        {{ product.name_ru }}
+                    {% else %}
+                        {{ product.name }}
+                    {% endif %}
+                </h3>
+
+                <p class="text-primary font-bold mt-1">
+                    {% if lang == 'ru' %}
+                        {{ product.base_price_display }} сум
+                    {% else %}
+                        {{ product.base_price_display }} so'm
+                    {% endif %}
+                </p>
+
+                <a href="{% url 'main:product_detail' product.id %}?lang={{ lang }}"
+                   class="mt-2 block text-center bg-primary text-white text-sm py-2 rounded-xl active:scale-95 transition">
+                    {% if lang == 'ru' %}
+                        Посмотреть
+                    {% else %}
+                        Ko‘rish
+                    {% endif %}
+                </a>
+            </div>
+
+        </div>
+        {% empty %}
+            <p class="text-gray-500 col-span-2 text-center">
+                {% if lang == 'ru' %}
+                    В этой категории нет товаров
+                {% else %}
+                    Bu kategoriyada mahsulot yo‘q
+                {% endif %}
+            </p>
+        {% endfor %}
+
+    </div>
+
+</div>
+{% endblock %}

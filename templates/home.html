@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{% if lang == 'ru' %}Главная{% else %}Bosh sahifa{% endif %}{% endblock %}
+
+{% block header %}
+{% if lang == 'ru' %}Магазин{% else %}Do‘kon{% endif %}
+{% endblock %}
+
+{% block content %}
+
+
+<!-- ================= CATEGORY SLIDER ================= -->
+<section class="mb-6">
+    <h2 class="text-base font-semibold mb-3">
+        {% if lang == 'ru' %}Категории{% else %}Kategoriyalar{% endif %}
+    </h2>
+
+    <div class="flex gap-3 overflow-x-auto no-scrollbar pb-1">
+        {% for category in categories %}
+        <a href="{% url 'main:category_products' category.id %}?lang={{ lang }}"
+           class="min-w-[72px] flex flex-col items-center text-xs">
+            <div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center">
+                <span class="text-primary font-bold text-lg">
+                    {{ category.name|slice:":1" }}
+                </span>
+            </div>
+            <span class="mt-1 truncate w-full text-center">
+                {% if lang == 'ru' %}
+                    {{ category.name_ru }}
+                {% else %}
+                    {{ category.name }}
+                {% endif %}
+            </span>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- ================= PRODUCTS ================= -->
+<section>
+    <div class="flex items-center justify-between mb-3">
+        <h2 class="text-base font-semibold">
+            {% if lang == 'ru' %}Новые товары{% else %}Yangi mahsulotlar{% endif %}
+        </h2>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3">
+
+        {% for product in products %}
+        <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+
+            <!-- Image -->
+            <img src="{{ product.photo.url }}"
+                 class="w-full h-36 object-cover"
+                 alt="{{ product.name }}">
+
+            <!-- Body -->
+            <div class="p-2">
+            <h3 class="text-sm font-semibold leading-tight truncate">
+                    {% if lang == 'ru' %}
+                        {{ product.name_ru }}
+                    {% else %}
+                        {{ product.name }}
+                    {% endif %}
+                </h3>
+
+                <p class="text-primary font-bold mt-1">
+                {% if lang == 'ru' %}
+                    {{ product.base_price_display }} сум
+                {% else %}
+                    {{ product.base_price_display }} so'm
+                {% endif %}
+                </p>
+
+                <a href="{% url 'main:product_detail' product.id %}"
+                   class="mt-2 block text-center bg-primary text-white text-sm py-2 rounded-xl">
+                    {% if lang == 'ru' %}Посмотреть{% else %}Ko‘rish{% endif %}
+                </a>
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+</section>
+
+{% endblock %}

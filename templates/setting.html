@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="max-w-md mx-auto min-h-screen p-4 bg-gray-50">
+
+    <!-- TITLE -->
+    <h1 class="text-2xl font-black text-gray-800 mb-6">
+        {% if request.session.lang == 'ru' %}
+            Настройки
+        {% else %}
+            Sozlamalar
+        {% endif %}
+    </h1>
+
+    <!-- LANGUAGE SETTINGS -->
+    <div class="bg-white rounded-2xl shadow-sm p-4">
+        <h2 class="text-lg font-bold text-gray-700 mb-4">
+            {% if request.session.lang == 'ru' %}
+                Выберите язык
+            {% else %}
+                Tilni tanlang
+            {% endif %}
+        </h2>
+
+        <div class="space-y-3">
+
+            <!-- UZ -->
+            <a href="?lang=uz"
+               class="flex items-center justify-between p-4 rounded-xl border
+               {% if request.session.lang == 'uz' %}
+                    border-primary bg-primary text-white
+               {% else %}
+                    border-gray-200 bg-white text-gray-800
+               {% endif %}">
+
+                <span class="font-semibold">
+                    🇺🇿
+                    {% if request.session.lang == 'ru' %}
+                        Узбекский
+                    {% else %}
+                        O‘zbekcha
+                    {% endif %}
+                </span>
+
+                {% if request.session.lang == 'uz' %}
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     class="w-5 h-5 text-white"
+                     fill="none" viewBox="0 0 24 24"
+                     stroke="currentColor" stroke-width="3">
+                    <path stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M5 13l4 4L19 7" />
+                </svg>
+                {% endif %}
+            </a>
+
+            <!-- RU -->
+            <a href="?lang=ru"
+               class="flex items-center justify-between p-4 rounded-xl border
+               {% if request.session.lang == 'ru' %}
+                    border-primary bg-primary text-white
+               {% else %}
+                    border-gray-200 bg-white text-gray-800
+               {% endif %}">
+
+                <span class="font-semibold">
+                    🇷🇺 Русский
+                </span>
+
+                {% if request.session.lang == 'ru' %}
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     class="w-5 h-5 text-white"
+                     fill="none" viewBox="0 0 24 24"
+                     stroke="currentColor" stroke-width="3">
+                    <path stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M5 13l4 4L19 7" />
+                </svg>
+                {% endif %}
+            </a>
+
+        </div>
+    </div>
+
+    <!-- ORDER HISTORY -->
+<div class="bg-white rounded-2xl shadow-sm p-4 mt-6">
+    <h2 class="text-lg font-bold text-gray-700 mb-4">
+        {% if request.session.lang == 'ru' %}
+            История заказов
+        {% else %}
+            Buyurtmalar tarixi
+        {% endif %}
+    </h2>
+
+    {% for order in orders %}
+        <a href="{% url 'main:order_detail' order.id %}"
+           class="block border border-gray-200 rounded-xl p-4 mb-3 hover:bg-gray-50 transition">
+
+            <div class="flex justify-between items-center">
+                <span class="font-bold text-gray-800">
+                    #{{ order.id }}
+                </span>
+
+                <span class="text-xs px-3 py-1 rounded-full
+                    {% if order.status == 'pending' %}
+                        bg-yellow-100 text-yellow-700
+                    {% elif order.status == 'processing' %}
+                        bg-blue-100 text-blue-700
+                    {% elif order.status == 'completed' %}
+                        bg-green-100 text-green-700
+                    {% elif order.status == 'canceled' %}
+                        bg-red-100 text-red-700
+                    {% else %}
+                        bg-gray-100 text-gray-600
+                    {% endif %}
+                ">
+                    {{ order.get_status_display }}
+                </span>
+            </div>
+
+            <p class="text-sm text-gray-500 mt-1">
+                {{ order.created_at|date:"d M Y, H:i" }}
+            </p>
+
+            <p class="font-semibold mt-2 text-gray-800">
+                {{ order.total_amount }} so'm
+            </p>
+
+        </a>
+    {% empty %}
+        <p class="text-gray-400 text-sm">
+            {% if request.session.lang == 'ru' %}
+                У вас пока нет заказов
+            {% else %}
+                Sizda hali buyurtmalar yo‘q
+            {% endif %}
+        </p>
+    {% endfor %}
+</div>
+
+</div>
+{% endblock %}

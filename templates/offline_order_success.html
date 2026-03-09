@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="max-w-xl mx-auto px-4 py-16 text-center">
+
+    <!-- ICON -->
+    <div class="w-20 h-20 mx-auto mb-6 rounded-full
+                bg-green-100 flex items-center justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg"
+             class="w-10 h-10 text-green-600"
+             fill="none" viewBox="0 0 24 24"
+             stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M5 13l4 4L19 7"/>
+        </svg>
+    </div>
+
+    <!-- TITLE -->
+    <h1 class="text-2xl sm:text-3xl font-black text-gray-800 mb-4">
+        {% if request.session.lang == 'ru' %}
+            Заказ принят 🎉
+        {% else %}
+            Buyurtma qabul qilindi 🎉
+        {% endif %}
+    </h1>
+
+    <!-- DESCRIPTION -->
+    <p class="text-gray-600 mb-6">
+        {% if request.session.lang == 'ru' %}
+            Ваш заказ успешно оформлен.
+            Наши операторы свяжутся с вами в ближайшее время.
+        {% else %}
+            Buyurtmangiz muvaffaqiyatli rasmiylashtirildi.
+            Operatorlarimiz tez orada siz bilan bog‘lanishadi.
+        {% endif %}
+    </p>
+
+    <!-- ORDER INFO -->
+    <div class="bg-gray-50 rounded-2xl p-5 text-left text-sm space-y-2 border border-gray-100">
+        <p>
+            <strong>
+                {% if request.session.lang == 'ru' %}
+                    Номер заказа:
+                {% else %}
+                    Buyurtma raqami:
+                {% endif %}
+            </strong>
+            #{{ order.id }}
+        </p>
+
+        <p>
+            <strong>
+                {% if request.session.lang == 'ru' %}
+                    Способ оплаты:
+                {% else %}
+                    To‘lov turi:
+                {% endif %}
+            </strong>
+            {% if request.session.lang == 'ru' %}
+                При получении (наличными)
+            {% else %}
+                Yetkazilganda (naqd)
+            {% endif %}
+        </p>
+
+        <p>
+            <strong>
+                {% if request.session.lang == 'ru' %}
+                    Статус:
+                {% else %}
+                    Holati:
+                {% endif %}
+            </strong>
+            {% if request.session.lang == 'ru' %}
+                Ожидается
+            {% else %}
+                Kutilmoqda
+            {% endif %}
+        </p>
+    </div>
+
+    <!-- BACK HOME -->
+    <a href="{% url 'main:home' %}"
+       class="inline-block mt-8 bg-green-600 hover:bg-green-700
+              text-white px-8 py-4 rounded-xl
+              font-black text-base
+              active:scale-95 transition shadow-lg shadow-green-100">
+        {% if request.session.lang == 'ru' %}
+            Вернуться на главную
+        {% else %}
+            Bosh sahifaga qaytish
+        {% endif %}
+    </a>
+
+</div>
+{% endblock %}
